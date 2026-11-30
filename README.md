@@ -1,33 +1,16 @@
-# Centavo AI
+# React + Vite
 
-> An intelligent, reliable financial tracking platform combining natural-language expense logging with deterministic SQL accounting.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-**Course:** CIS 2910C – IT Capstone (Fall 2026)  
-**Institution:** Valencia College  
+Currently, two official plugins are available:
 
----
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 📌 Project Overview
+## React Compiler
 
-Many individuals and small business owners struggle with manual financial organization and spreadsheets. Centavo AI solves this problem by using a strict separation of concerns:
-- **Natural-Language Input:** The Google Gemini API reads conversational user inputs (e.g., *"Bought groceries for $62 using checking"*) and extracts structured data.
-- **Deterministic Accounting:** All math, account balance updates, category budget limits, and goal tracking are handled strictly by backend code and a relational MySQL database.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
----
+## Expanding the ESLint configuration
 
-## 🛠️ Tech Stack
-
-- **Frontend:** React (Vite), CSS
-- **Backend:** Node.js, Express.js
-- **Database:** MySQL
-- **AI Processing:** Google Gemini API
-- **Project Management:** GitHub Projects & Gantt Timelines
-
----
-
-## 👥 Core Team & Responsibilities
-
-- **Giancarlo Acevedo** (*Programming*): System architecture, React frontend, Express REST API, and Gemini API integration.
-- **Jensen Ramnarine** (*IT*): MySQL relational schema design, database queries, and frontend CSS styling.
-- **Marcos Gutierrez** (*IT*): Pen Testing, QA, and Project Documentation Management.
-- **Steeve Roger** (*IT*): Deployment, QA, Web Design.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

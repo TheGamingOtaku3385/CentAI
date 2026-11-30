@@ -1,0 +1,231 @@
+/* components/Layout/Layout.module.css */
+
+/* ===== Desktop Layout ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 100vh; /* Locks the layout to the screen height */
+  overflow: hidden; /* Prevents the whole page from scrolling */
+  background-color: var(--color-bg);
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  background-color: var(--color-bg-sidebar);
+  color: var(--color-text-on-dark);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  height: 100vh; /* Locks sidebar to screen height */
+  overflow-y: auto; /* Allows sidebar to scroll internally if needed */
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-sm);
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: #8fd4b5;
+  color: var(--color-bg-sidebar);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.brandName {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px var(--space-md);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-on-dark-muted);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+}
+
+.navIcon {
+  display: flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.navItem:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-on-dark);
+}
+
+.navItemActive {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-on-dark);
+  font-weight: 600;
+}
+
+/* ===== Main Column ===== */
+.main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Locks main column to screen height */
+  overflow-y: auto; /* THIS is what actually scrolls now */
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
+}
+
+.pageTitle {
+  font-size: var(--font-size-h1);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
+}
+
+.topBarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #d99a2b, #c4453a);
+}
+
+.content {
+  padding: 0 var(--space-xl) var(--space-xl);
+  flex: 1;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE LAYOUT
+   ============================================================ */
+.mobileNav {
+  display: none; /* Hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    height: auto; /* Reset height for mobile */
+    overflow: visible; /* Let mobile scroll normally */
+    padding-bottom: 70px; 
+  }
+
+  .main {
+    height: auto;
+    overflow: visible;
+  }
+
+  .topBar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+    gap: var(--space-md);
+  }
+  
+  .topBarRight {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .pageTitle {
+    font-size: 1.5rem;
+  }
+
+  .pageSubtitle {
+    font-size: 0.85rem;
+  }
+
+  .content {
+    padding: 0 var(--space-md) var(--space-lg);
+  }
+
+  .mobileNav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg-sidebar);
+    padding: 12px 8px 20px; 
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .mobileNavItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-text-on-dark-muted);
+    text-decoration: none;
+    font-size: 0.7rem; 
+    font-weight: 500;
+    flex: 1; 
+  }
+
+  .mobileNavItemActive {
+    color: #8fd4b5; 
+  }
+
+  .mobileIcon {
+    width: 36px; 
+    height: 36px; 
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    transition: background 0.2s;
+    color: inherit;
+  }
+
+  .mobileNavItemActive .mobileIcon {
+    background-color: #8fd4b5;
+    color: var(--color-bg-sidebar);
+  }
+
+  .mobileLabel {
+    margin-top: 2px;
+  }
+}

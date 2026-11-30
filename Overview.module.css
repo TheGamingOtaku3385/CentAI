@@ -1,0 +1,426 @@
+/* pages/Overview.module.css */
+
+.loading {
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.emptyState {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-md) 0;
+}
+
+/* ===== Main Layout ===== */
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.mainColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.overviewTopGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.rightRail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.healthContent {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.healthGauge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.healthGaugeInner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.healthMessage {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* ===== Hero Card ===== */
+.hero {
+  background-color: var(--color-bg-sidebar);
+  color: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: #a8b5ae;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.heroAmount {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.heroMonthChange {
+  color: #a8d7b8;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.heroMonthNegative { color: #f0aaa3; }
+
+.heroPace {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  max-width: 50%;
+  text-align: right;
+}
+
+.paceOptions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.paceOption {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #a8b5ae;
+  font-size: 0.7rem;
+}
+
+.paceOptionActive {
+  background-color: white;
+  color: #1a3a2e;
+  font-weight: 600;
+}
+
+.paceNote {
+  color: #a8b5ae;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ===== Accounts ===== */
+.accountList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.accountRow {
+  display: grid;
+  grid-template-columns: 32px 1fr auto 12px;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.accountIcon {
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-muted);
+}
+
+.accountInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.accountName {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.accountBarWrapper {
+  margin: 4px 0;
+  width: 100%;
+}
+
+.accountMeta {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.explainButton {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.explainButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.explanationText {
+  margin: 6px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.accountBalance {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.chevron {
+  color: var(--color-text-subtle);
+}
+
+/* ===== Budgets ===== */
+.budgetList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.budgetRow {
+  display: grid;
+  grid-template-columns: 100px 1fr 100px 80px;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.budgetName {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.budgetBarWrapper {
+  width: 100%;
+}
+
+.budgetMeta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.budgetStatus {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.budgetStatus.green { color: var(--color-green); }
+.budgetStatus.amber { color: var(--color-warning); }
+.budgetStatus.red { color: var(--color-expense); }
+
+/* ===== Transactions ===== */
+.txList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.txRow {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.txAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.txInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.txNote {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.txCategory {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.txExpense { font-weight: 600; font-size: var(--font-size-sm); }
+.txIncome { font-weight: 600; font-size: var(--font-size-sm); color: var(--color-green); }
+
+/* ===== Trends Widget ===== */
+.trendCard {
+  min-height: 235px;
+}
+
+.trendSummary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.trendValue {
+  color: var(--color-text-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.trendUp { color: var(--color-expense); }
+.trendDown { color: var(--color-green); }
+
+.trendDescription {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.trendChartWrapper {
+  height: 110px;
+  margin-top: auto;
+  position: relative;
+  width: 100%;
+}
+
+/* ===== Right Rail: Tips ===== */
+.tipCard {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-sm);
+}
+
+.tipCard h3 {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+}
+
+.tipCard p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.tipGreen { background-color: #e8f0ec; color: #3d5a4c; }
+.tipAmber { background-color: #fdf3e2; color: #6b5638; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .dashboardGrid { grid-template-columns: 1fr; }
+  .overviewTopGrid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .hero { flex-direction: column; gap: var(--space-lg); }
+  .budgetRow { grid-template-columns: 1fr auto; }
+  .budgetRow > :nth-child(2), .budgetRow > :nth-child(3) { display: none; }
+}
+/* ============================================================
+   MOBILE RESPONSIVE OVERVIEW
+   ============================================================ */
+   @media (max-width: 1024px) {
+    .dashboardGrid {
+      grid-template-columns: 1fr; /* Stack left and right columns */
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .overviewTopGrid { grid-template-columns: 1fr; }
+    /* 1. Hero Card Adjustments */
+    .hero {
+      flex-direction: column;
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .heroPace {
+      align-items: flex-start;
+      max-width: none;
+      text-align: left;
+    }
+    
+    .heroAmount {
+      font-size: 2rem;
+    }
+  
+    /* 2. Budget Rows on mobile */
+    .budgetRow {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-sm);
+    }
+  
+    .budgetRow > :nth-child(2),
+    .budgetRow > :nth-child(3) {
+      display: none; /* Hide the progress bar and the meta text on mobile to save space */
+    }
+  
+    /* 3. Transaction rows on mobile */
+    .txRow {
+      grid-template-columns: 36px 1fr auto;
+    }
+  }

@@ -1,0 +1,572 @@
+/* pages/Transactions.module.css */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ===== Top Filter Bar ===== */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-surface);
+  padding: 12px var(--space-md);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.filtersGroup {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.filterSelect {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  font-family: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.refreshBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.refreshBtn:hover:not(:disabled) {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.refreshBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.clearBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.primaryBtn {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.primaryBtn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.dateShowing {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.notice {
+  color: var(--color-income);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* ===== Summary Grid ===== */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 var(--space-lg);
+  border-right: 1px solid var(--color-border);
+}
+
+.summaryCard:last-child {
+  border-right: none;
+}
+
+.summaryLabel {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.textGreen { color: var(--color-income); font-size: var(--font-size-h2); font-weight: 600; }
+.textPrimary { color: var(--color-text); font-size: var(--font-size-h2); font-weight: 600; }
+.textRed { color: var(--color-expense); font-weight: 600; }
+.textPurple { color: var(--color-info); font-size: var(--font-size-h2); font-weight: 600; }
+
+/* ===== Data Table ===== */
+.tableCard {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table td {
+  padding: 14px var(--space-md);
+  border-bottom: 1px solid #f0f0eb;
+  font-size: var(--font-size-body);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover td {
+  background-color: var(--color-bg);
+}
+
+.dateCell { color: var(--color-text-muted); }
+.descCell { font-weight: 500; color: var(--color-text); }
+.accountCell { color: var(--color-text-muted); }
+.amountCell { font-variant-numeric: tabular-nums; }
+.textRight { text-align: right; }
+
+.categoryCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.emptyState {
+  text-align: center;
+  padding: var(--space-xl) 0 !important;
+  color: var(--color-text-muted);
+}
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.pageInfo {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.pageButtons {
+  display: flex;
+  gap: 4px;
+}
+
+.pageBtn {
+  border: 1px solid var(--color-border);
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.pageBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pageBtnActive {
+  background-color: var(--color-info);
+  color: white;
+  border-color: var(--color-info);
+}
+
+/* ===== Modal ===== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: var(--space-md);
+}
+
+.modalContent {
+  background: var(--color-surface);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 550px;
+  box-shadow: var(--shadow-lg);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xs);
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: var(--font-size-h2);
+  font-weight: 600;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.modalSubtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+}
+
+.modalTabs {
+  display: flex;
+  background-color: var(--color-bg);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.modalTab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.modalTabActive {
+  background-color: white;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-md);
+}
+
+.formGroup label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.formGroup input, .formGroup select {
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  background-color: white;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+}
+
+.outlineBtn {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.errorText {
+  color: var(--color-expense);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-md);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .summaryGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .summaryCard {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-md);
+  }
+  .summaryCard:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .topBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Row actions and delete confirmation ===== */
+.rowActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.editBtn,
+.dangerBtn {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: #fff;
+}
+.editBtn {
+  border: 1px solid #d6dbd9;
+  color: #1a3a2e;
+}
+.editBtn:hover {
+  background: #f3f6f4;
+}
+.dangerBtn {
+  border: 1px solid #e0a3a3;
+  color: #c0392b;
+}
+.dangerBtn:hover:not(:disabled) {
+  background: #fdf1f1;
+}
+.dangerBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ===== Icon row buttons ===== */
+.iconBtn,
+.iconDangerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #d6dbd9;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a3a2e;
+  cursor: pointer;
+}
+.iconBtn:hover {
+  background: #f3f6f4;
+}
+.iconDangerBtn {
+  border-color: #e0a3a3;
+  color: #c0392b;
+}
+.iconDangerBtn:hover:not(:disabled) {
+  background: #fdf1f1;
+}
+.iconBtn:disabled,
+.iconDangerBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Delete sits on the left of the edit modal footer */
+.deleteInModal {
+  margin-right: auto;
+}
+/* ============================================================
+   MOBILE RESPONSIVE TRANSACTIONS
+   ============================================================ */
+   @media (max-width: 768px) {
+    /* 1. Top Filter Bar */
+    .topBar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+    }
+  
+    .filtersGroup {
+      flex-wrap: wrap;
+    }
+  
+    .filterSelect {
+      flex: 1;
+      min-width: 120px;
+    }
+  
+    .clearBtn {
+      text-align: left;
+      padding: 8px 0;
+    }
+  
+    .primaryBtn {
+      width: 100%;
+      text-align: center;
+      margin-top: 8px;
+    }
+  
+    /* 2. Summary Cards (Stack vertically) */
+    .summaryGrid {
+      grid-template-columns: 1fr;
+      padding: 0;
+      gap: var(--space-sm);
+      background: transparent;
+      border: none;
+    }
+  
+    .summaryCard {
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      border-right: 1px solid var(--color-border); /* Reset from desktop */
+    }
+  
+    .summaryCard:last-child {
+      border-right: 1px solid var(--color-border);
+    }
+  
+    /* 3. The Data Table -> Stacked List */
+    .tableWrapper {
+      padding: 0;
+    }
+  
+    .table {
+      display: block;
+    }
+  
+    .table thead {
+      display: none; /* Hide column headers on mobile */
+    }
+  
+    .table tbody {
+      display: block;
+    }
+  
+    .table tr {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--color-border);
+      gap: 4px;
+    }
+  
+    .table td {
+      display: block;
+      padding: 0;
+      border: none;
+      font-size: var(--font-size-sm);
+    }
+  
+    /* Format the mobile table cells */
+    .dateCell {
+      font-size: 0.75rem;
+      order: 2; /* Move date below the description */
+      color: var(--color-text-muted);
+    }
+  
+    .descCell {
+      font-size: 0.95rem;
+      font-weight: 600;
+      order: 1;
+      color: var(--color-text);
+    }
+  
+    /* Hide category and account on mobile to save space */
+    .table td:nth-child(3),
+    .table td:nth-child(4) {
+      display: none; 
+    }
+  
+    .amountCell {
+      order: 3;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left !important; /* Force left alignment on mobile */
+      margin-top: 4px;
+    }
+  
+    /* 4. Pagination */
+    .pagination {
+      flex-direction: column;
+      gap: var(--space-md);
+      text-align: center;
+    }
+  }
