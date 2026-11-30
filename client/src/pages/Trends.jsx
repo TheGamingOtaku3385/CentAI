@@ -134,11 +134,13 @@ function Trends() {
   if (error || !data || !data.kpis) {
     return (
       <Layout title="Trends" subtitle="Your spending and savings over time">
-        <EmptyState
-          icon="📈"
-          title="Not enough data yet"
-          description="Add some transactions to see your spending and savings trends over time."
-        />
+        <div className={styles.pageWrapper}>
+          <EmptyState
+            icon="📈"
+            title="Not enough data yet"
+            description="Add some transactions to see your spending and savings trends over time."
+          />
+        </div>
       </Layout>
     );
   }
@@ -149,7 +151,6 @@ function Trends() {
     <Layout title="Trends" subtitle="Your spending and savings over time">
       <div className={styles.pageWrapper}>
         
-        {/* SUMMARY CARDS */}
         <div className={styles.summaryGrid}>
           <Card className={styles.summaryCard}>
             <span className={styles.summaryLabel}>Monthly Spend Average</span>
@@ -183,7 +184,6 @@ function Trends() {
           </Card>
         </div>
 
-        {/* CHART */}
         <Card className={styles.chartCard}>
           <div className={styles.chartHeader}>
             <div>
@@ -200,7 +200,6 @@ function Trends() {
           </div>
         </Card>
 
-        {/* BOTTOM ROW */}
         <div className={styles.bottomGrid}>
           <Card title="Category Spend Breakdown">
             <div className={styles.breakdownList}>
@@ -248,6 +247,7 @@ function Trends() {
             </div>
           </Card>
         </div>
+
       </div>
     </Layout>
   );

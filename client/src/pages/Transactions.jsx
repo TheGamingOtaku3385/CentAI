@@ -435,9 +435,9 @@ function Transactions() {
             </div>
           </div>
         </Card>
+
       </div>
 
-      {/* ===== REDESIGNED MODAL ===== */}
       {showForm && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalContent}>

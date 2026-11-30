@@ -35,6 +35,13 @@ function Settings() {
   const [profileForm, setProfileForm] = useState({ name: "", email: "" });
   const [profileError, setProfileError] = useState("");
   const [savingProfile, setSavingProfile] = useState(false);
+  const [passwordForm, setPasswordForm] = useState({
+    current: "",
+    next: "",
+    confirm: "",
+  });
+  const [passwordError, setPasswordError] = useState("");
+  const [changingPassword, setChangingPassword] = useState(false);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
   const [deletingAccount, setDeletingAccount] = useState(false);
   const [reportFrom, setReportFrom] = useState(DEFAULT_REPORT_FROM);
@@ -64,7 +71,7 @@ function Settings() {
   useEffect(() => {
     async function load() {
       try {
-        // AUTH CHECK
+        // AUTH CHECK RESTORED
         const { user: me } = await api.fetchMe();
         setUser(me);
       } catch {
@@ -155,8 +162,10 @@ function Settings() {
       await api.deleteCategory(category.id);
       setCategories((prev) => prev.filter((c) => c.id !== category.id));
       toast.success(`Deleted "${category.name}".`);
+      cancelEdit();
     } catch (err) {
       if (err.status === 409 && err.data?.transactions !== undefined) {
+        cancelEdit();
         setReassignTo(UNCATEGORIZED);
         setModalError("");
         setModal({
@@ -197,6 +206,7 @@ function Settings() {
   const targets = modal
     ? categories.filter((c) => c.id !== modal.category.id)
     : [];
+  const editingCategory = categories.find((c) => c.id === editingId);
   const name = typeof user?.name === "string" ? user.name.trim() : "";
   const displayName = name
     ? `${name[0].toUpperCase()}${name.slice(1)}`
@@ -217,14 +227,18 @@ function Settings() {
   function openProfileModal() {
     setProfileForm({ name: user?.name || "", email: user?.email || "" });
     setProfileError("");
+    setPasswordForm({ current: "", next: "", confirm: "" });
+    setPasswordError("");
     setDeleteConfirm(false);
     setProfileModal(true);
   }
 
   function closeProfileModal() {
-    if (savingProfile || deletingAccount) return;
+    if (savingProfile || deletingAccount || changingPassword) return;
     setProfileModal(false);
     setDeleteConfirm(false);
+    setPasswordForm({ current: "", next: "", confirm: "" });
+    setPasswordError("");
   }
 
   async function handleProfileSave(e) {
@@ -240,6 +254,37 @@ function Settings() {
       setProfileError(err.message || "Could not update your profile.");
     } finally {
       setSavingProfile(false);
+    }
+  }
+
+  async function handlePasswordChange() {
+    setPasswordError("");
+    if (!passwordForm.current) {
+      setPasswordError("Enter your current password.");
+      return;
+    }
+    if (!passwordForm.next || !passwordForm.confirm) {
+      setPasswordError("Enter and confirm your new password.");
+      return;
+    }
+    if (passwordForm.next !== passwordForm.confirm) {
+      setPasswordError("The new passwords do not match.");
+      return;
+    }
+
+    setChangingPassword(true);
+    try {
+      await api.changePassword(passwordForm.current, passwordForm.next);
+      setPasswordForm({ current: "", next: "", confirm: "" });
+      toast.success("Password changed. Other devices have been signed out.");
+    } catch (err) {
+      setPasswordError(
+        err.name === "TypeError"
+          ? "Could not reach the server. Check your connection and try again."
+          : err.message || "Password change failed. Please try again.",
+      );
+    } finally {
+      setChangingPassword(false);
     }
   }
 
@@ -299,7 +344,7 @@ function Settings() {
       title="Settings"
       subtitle={
         getTodayLong() +
-        " · Manage your profile, preferences and reports in one place."
+        " · Manage your profile, categories and reports in one place."
       }
     >
       <div className={styles.tabs}>
@@ -410,99 +455,218 @@ function Settings() {
             >
               <span>→</span> {loggingOut ? "Signing out..." : "Sign out"}
             </button>
-            <span className={styles.saveText}>
-              ✓ Preferences save automatically
-            </span>
           </div>
         </div>
       )}
 
+      {/* ================= EDIT PROFILE MODAL ================= */}
       {profileModal && (
         <div className={styles.modalOverlay}>
-          <div className={styles.modalContent} role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
-            <h3 id="profile-modal-title">Edit profile</h3>
-            <form onSubmit={handleProfileSave}>
-              <label className={styles.modalLabel}>
-                Name
-                <input
-                  type="text"
-                  className={styles.textInput}
-                  value={profileForm.name}
-                  maxLength={100}
-                  required
-                  onChange={(e) =>
-                    setProfileForm((current) => ({ ...current, name: e.target.value }))
-                  }
-                />
-              </label>
-              <label className={styles.modalLabel}>
-                Email
-                <input
-                  type="email"
-                  className={styles.textInput}
-                  value={profileForm.email}
-                  maxLength={254}
-                  required
-                  onChange={(e) =>
-                    setProfileForm((current) => ({ ...current, email: e.target.value }))
-                  }
-                />
-              </label>
-              {profileError && <p className={styles.errorText} role="alert">{profileError}</p>}
-              <div className={styles.modalActions}>
+          <div
+            className={styles.modalContent}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-modal-title"
+          >
+            <div className={styles.modalHeader}>
+              <div>
+                <h2 id="profile-modal-title">Edit profile</h2>
+                <p className={styles.modalSubtitle}>
+                  A few details to make Centavo AI yours.
+                </p>
+              </div>
+              <button
+                className={styles.closeBtn}
+                onClick={closeProfileModal}
+                disabled={savingProfile || deletingAccount || changingPassword}
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleProfileSave} className={styles.profileForm}>
+              {/* Account Details */}
+              <div className={styles.formSection}>
+                <h3 className={styles.sectionTitle}>Account details</h3>
+                <div className={styles.formGrid}>
+                  <label className={styles.formGroup}>
+                    <span>Username</span>
+                    <input
+                      type="text"
+                      placeholder="Enter your name"
+                      value={profileForm.name}
+                      maxLength={100}
+                      required
+                      onChange={(e) =>
+                        setProfileForm((current) => ({
+                          ...current,
+                          name: e.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+
+                  <label className={styles.formGroup}>
+                    <span>Email address</span>
+                    <input
+                      type="email"
+                      placeholder="Enter your email address"
+                      value={profileForm.email}
+                      maxLength={254}
+                      required
+                      onChange={(e) =>
+                        setProfileForm((current) => ({
+                          ...current,
+                          email: e.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Update Password */}
+              <div className={styles.formSection}>
+                <h3 className={styles.sectionTitle}>Update password</h3>
+                <p className={styles.sectionDesc}>
+                  Other signed-in devices will be signed out after the change.
+                </p>
+                <div className={styles.formGrid}>
+                  <label
+                    className={styles.formGroup}
+                    style={{ gridColumn: "1 / -1" }}
+                  >
+                    <span>Current password</span>
+                    <input
+                      type="password"
+                      autoComplete="current-password"
+                      value={passwordForm.current}
+                      maxLength={128}
+                      onChange={(e) =>
+                        setPasswordForm((current) => ({
+                          ...current,
+                          current: e.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                  <label className={styles.formGroup}>
+                    <span>New password</span>
+                    <input
+                      type="password"
+                      autoComplete="new-password"
+                      value={passwordForm.next}
+                      maxLength={128}
+                      onChange={(e) =>
+                        setPasswordForm((current) => ({
+                          ...current,
+                          next: e.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                  <label className={styles.formGroup}>
+                    <span>Re-enter new password</span>
+                    <input
+                      type="password"
+                      autoComplete="new-password"
+                      value={passwordForm.confirm}
+                      maxLength={128}
+                      onChange={(e) =>
+                        setPasswordForm((current) => ({
+                          ...current,
+                          confirm: e.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                </div>
+                <p className={styles.passwordHint}>Use 8 to 128 characters.</p>
+                {passwordError && (
+                  <p className={styles.errorText} role="alert">
+                    {passwordError}
+                  </p>
+                )}
                 <button
                   type="button"
-                  className={styles.outlineBtn}
-                  onClick={closeProfileModal}
-                  disabled={savingProfile || deletingAccount}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
                   className={styles.primaryBtn}
-                  disabled={savingProfile || deletingAccount}
+                  onClick={handlePasswordChange}
+                  disabled={
+                    savingProfile || deletingAccount || changingPassword
+                  }
                 >
-                  {savingProfile ? "Saving..." : "Save changes"}
+                  {changingPassword ? "Changing..." : "Change password"}
                 </button>
               </div>
-            </form>
 
-            <hr />
-            {!deleteConfirm ? (
-              <button
-                type="button"
-                className={styles.dangerBtn}
-                onClick={() => setDeleteConfirm(true)}
-                disabled={savingProfile || deletingAccount}
-              >
-                Delete account
-              </button>
-            ) : (
-              <>
-                <p className={styles.modalDesc}>
-                  This permanently deletes your account and its data. This cannot be undone.
+              {profileError && (
+                <p className={styles.errorText} role="alert">
+                  {profileError}
                 </p>
-                <div className={styles.modalActions}>
+              )}
+
+              {/* 4. Footer / Delete Account */}
+              <div className={styles.modalFooter}>
+                <div>
+                  {!deleteConfirm ? (
+                    <button
+                      type="button"
+                      className={styles.dangerBtn}
+                      onClick={() => setDeleteConfirm(true)}
+                      disabled={
+                        savingProfile || deletingAccount || changingPassword
+                      }
+                    >
+                      Delete account
+                    </button>
+                  ) : (
+                    <div className={styles.deleteConfirmRow}>
+                      <span className={styles.deleteWarning}>
+                        Are you sure? This cannot be undone.
+                      </span>
+                      <button
+                        type="button"
+                        className={styles.outlineBtn}
+                        onClick={() => setDeleteConfirm(false)}
+                        disabled={deletingAccount}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.dangerBtn}
+                        onClick={handleAccountDelete}
+                        disabled={deletingAccount}
+                      >
+                        {deletingAccount ? "Deleting..." : "Confirm"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className={styles.footerActions}>
                   <button
                     type="button"
                     className={styles.outlineBtn}
-                    onClick={() => setDeleteConfirm(false)}
-                    disabled={deletingAccount}
+                    onClick={closeProfileModal}
+                    disabled={
+                      savingProfile || deletingAccount || changingPassword
+                    }
                   >
-                    Keep account
+                    Discard
                   </button>
                   <button
-                    type="button"
-                    className={styles.dangerBtn}
-                    onClick={handleAccountDelete}
-                    disabled={deletingAccount}
+                    type="submit"
+                    className={styles.primaryBtn}
+                    disabled={
+                      savingProfile || deletingAccount || changingPassword
+                    }
                   >
-                    {deletingAccount ? "Deleting..." : "Confirm delete"}
+                    {savingProfile ? "Saving..." : "Save changes"}
                   </button>
                 </div>
-              </>
-            )}
+              </div>
+            </form>
           </div>
         </div>
       )}
@@ -512,17 +676,26 @@ function Settings() {
         <div className={styles.categoriesWrapper}>
           <Card title="Manage Categories">
             <p className={styles.cardDesc}>
-              Set a monthly limit for each category.
+              Add and manage your own categories.
             </p>
             <form onSubmit={handleAdd} className={styles.addCategoryForm}>
-              <input
-                type="text"
-                placeholder="Category name"
-                value={newName}
-                maxLength={100}
-                onChange={(e) => setNewName(e.target.value)}
-                className={styles.textInput}
-              />
+              <div className={styles.addCategoryField}>
+                <label
+                  htmlFor="new-category-name"
+                  className={styles.addCategoryLabel}
+                >
+                  Add a new category
+                </label>
+                <input
+                  id="new-category-name"
+                  type="text"
+                  placeholder="Category name"
+                  value={newName}
+                  maxLength={100}
+                  onChange={(e) => setNewName(e.target.value)}
+                  className={styles.textInput}
+                />
+              </div>
               <button type="submit" className={styles.primaryBtn}>
                 Add category
               </button>
@@ -534,35 +707,31 @@ function Settings() {
                 <thead>
                   <tr>
                     <th>Category</th>
-                    <th>Type</th>
-                    <th className={styles.textRight}>Action</th>
                   </tr>
                 </thead>
                 <tbody>
                   {custom.map((c) => (
                     <tr key={c.id}>
-                      <td className={styles.descCell}>
-                        <span className={styles.dot} />
-                        {c.name}
-                      </td>
-                      <td>
-                        <span className={styles.badgeCustom}>Custom</span>
-                      </td>
-                      <td className={styles.textRight}>
-                        <div className={styles.rowActions}>
-                          <button
-                            className={styles.iconBtn}
-                            onClick={() => startEdit(c)}
-                          >
-                            <PencilIcon />
-                          </button>
-                        </div>
+                      <td className={styles.categoryCell}>
+                        <span className={styles.categoryName}>
+                          <span className={styles.dot} />
+                          {c.name}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.iconBtn}
+                          onClick={() => startEdit(c)}
+                          aria-label={`Edit ${c.name}`}
+                        >
+                          <PencilIcon />
+                          <span>Edit</span>
+                        </button>
                       </td>
                     </tr>
                   ))}
                   {custom.length === 0 && (
                     <tr>
-                      <td colSpan={3} className={styles.descCell}>
+                      <td className={styles.descCell}>
                         No custom categories yet.
                       </td>
                     </tr>
@@ -574,7 +743,7 @@ function Settings() {
         </div>
       )}
 
-      {/* --- DELETE MODAL --- */}
+      {/* --- DELETE CATEGORY MODAL --- */}
       {modal && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalContent}>
@@ -618,7 +787,7 @@ function Settings() {
         </div>
       )}
 
-      {/* --- RENAME MODAL --- */}
+      {/* --- RENAME CATEGORY MODAL --- */}
       {editingId !== null && (
         <div className={styles.modalOverlay}>
           <div className={styles.modalContent}>
@@ -635,6 +804,15 @@ function Settings() {
               />
               {pageError && <p className={styles.errorText}>{pageError}</p>}
               <div className={styles.modalActions}>
+                {editingCategory && (
+                  <button
+                    type="button"
+                    className={`${styles.dangerBtn} ${styles.modalDeleteBtn}`}
+                    onClick={() => handleDelete(editingCategory)}
+                  >
+                    Delete category
+                  </button>
+                )}
                 <button
                   type="button"
                   className={styles.outlineBtn}

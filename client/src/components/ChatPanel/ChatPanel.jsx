@@ -3,10 +3,8 @@ import { useState } from "react";
 import { api } from "../../services/api";
 import styles from "./ChatPanel.module.css";
 
-// Runs the actions from a confirmed card, in order. New categories are created
-// first, and items that use them wait for the id. A failed item doesn't stop the rest.
 async function runActions(actions) {
-  const newIds = {}; // "new:<name>" -> id of the category created for it
+  const newIds = {};
   const failures = [];
   let saved = 0;
   let total = 0;
@@ -98,92 +96,116 @@ function ChatPanel() {
 
   if (!open) {
     return (
-      <button className={styles.chatToggleBtn} onClick={() => setOpen(true)}>
-        <span style={{ fontSize: "1.2rem" }}>✦</span> Ask Centavo
+      <button
+        type="button"
+        className={styles.chatToggleBtn}
+        onClick={() => setOpen(true)}
+        aria-label="Open Ask Centavo AI chat"
+      >
+        <span className={styles.toggleIcon}>C</span>
+        <span>Ask Centavo AI</span>
       </button>
     );
   }
 
   return (
-    <section className={styles.chatPanel} role="dialog" aria-label="Ask Centavo">
-      <header className={styles.chatHeader}>
-        <h2>Ask Centavo</h2>
-        <button className={styles.closeBtn} onClick={() => setOpen(false)}>
-          Close
-        </button>
-      </header>
-
-      <div className={styles.messagesContainer}>
-        {messages.map((m, i) => (
-          <p
-            key={i}
-            className={
-              m.from === "user"
-                ? `${styles.message} ${styles.messageUser}`
-                : `${styles.message} ${styles.messageAi}`
-            }
-          >
-            {m.text}
-          </p>
-        ))}
-      </div>
-
-      <form
-        className={styles.chatForm}
-        onSubmit={(e) => {
-          e.preventDefault();
-          const text = input;
-          setInput("");
-          send(text);
-        }}
+      <section
+        className={styles.chatPanel}
+        role="dialog" 
+        aria-label="Ask Centavo"
+        aria-modal="false"
       >
-        <div className={styles.inputRow}>
-          <input
-            type="text"
-            className={styles.chatInput}
-            placeholder="Type a message..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
-          
-          <button type="submit" className={styles.sendBtn} disabled={busy}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="12" y1="19" x2="12" y2="5"></line>
-              <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-          </button>
+        <header className={styles.chatHeader}>
+          <div className={styles.headerTop}>
+            <div className={styles.headerLeft}>
+              <div className={styles.headerIcon}>C</div>
+              <div>
+                <h2>Ask Centavo AI</h2>
+              </div>
+            </div>
+            <div className={styles.headerControls}>
+              <button
+                type="button"
+                className={styles.controlBtn}
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        </header>
 
-          {draft && draft.awaiting === "confirm" && (
-            <button
-              type="button"
-              className={styles.cancelBtn}
-              onClick={() => {
-                setDraft(null);
-                setInput("");
-                addMessage("ai", "No problem, I didn't save it.");
-              }}
-              disabled={busy}
+        <div className={styles.messagesContainer}>
+          {messages.map((m, i) => (
+            <p
+              key={i}
+              className={
+                m.from === "user"
+                  ? `${styles.message} ${styles.messageUser}`
+                  : `${styles.message} ${styles.messageAi}`
+              }
             >
-              Cancel
-            </button>
-          )}
+              {m.text}
+            </p>
+          ))}
         </div>
-        
-        <div className={styles.inputHint}>
-          Enter to send · Shift + Enter for a new line
-        </div>
-      </form>
 
-      <div className={styles.chatFooter}>
-        <span className={styles.trustText}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '2px' }}>
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-          Always review AI suggestions. You're in control.
-        </span>
-      </div>
-    </section>
+        <form
+          className={styles.chatForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (busy || !input.trim()) return;
+            const text = input.trim();
+            setInput("");
+            send(text);
+          }}
+        >
+          <div className={styles.inputRow}>
+            <input
+              type="text"
+              className={styles.chatInput}
+              placeholder="Type a message..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+            />
+            
+            <button
+              type="submit"
+              className={styles.sendBtn}
+              disabled={busy || !input.trim()}
+              aria-label="Send message"
+              title="Send message"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </div>
+          
+          <div className={styles.inputHint}>
+            Enter to send · Shift + Enter for a new line
+          </div>
+        </form>
+
+        <div className={styles.chatFooter}>
+          <span className={styles.trustText}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '2px' }}>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            Always review AI suggestions. You're in control.
+          </span>
+        </div>
+      </section>
   );
 }
 
